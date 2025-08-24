@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hệ Thống Quản Lý Sinh Viên Thông Minh — Landing Page</title>
+    <meta
+      name="description"
+      content="Landing page hiện đại và chuyên nghiệp cho Hệ Thống Quản Lý Sinh Viên Thông Minh: dashboard, biểu đồ, parallax, particles, responsive mobile-first, SEO schema."
+    />
+    <meta name="theme-color" content="#00BFFF" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Hệ Thống Quản Lý Sinh Viên Thông Minh" />
+    <meta
+      property="og:description"
+      content="Quản lý sinh viên dễ dàng & an toàn. Dashboard thời gian thực, biểu đồ tương tác, giao diện lấp lánh như bảng điều khiển kỹ thuật số."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#00BFFF", // DeepSkyBlue
+              silver: "#C0C0C0",
+              steel: "#4682B4",
+              gold: "#FFD700",
+            },
+            boxShadow: {
+              glow: "0 0 20px rgba(0,191,255,0.6), 0 0 40px rgba(70,130,180,0.4)",
+              gold: "0 0 16px rgba(255,215,0,0.55)",
+            },
+            backdropBlur: {
+              xs: "2px",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Chart.js for interactive charts -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
+      defer
+    ></script>
+
+    <style>
+      /* Gradient utilities */
+      .btn-gradient {
+        background-image: linear-gradient(90deg, #4682b4, #ffd700);
+      }
+      .text-glow {
+        text-shadow: 0 0 12px rgba(0, 191, 255, 0.9),
+          0 0 28px rgba(0, 191, 255, 0.5);
+      }
+      .ring-glow {
+        box-shadow: 0 0 0 3px rgba(0, 191, 255, 0.25),
+          0 0 30px rgba(0, 191, 255, 0.35) inset;
+      }
+
+      /* Parallax hero */
+      .parallax {
+        background-image: radial-gradient(
+            ellipse at 30% 20%,
+            rgba(0, 191, 255, 0.25),
+            transparent 60%
+          ),
+          url("https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=1920&auto=format&fit=crop");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      /* Sparkle keyframes */
+      @keyframes sparkle {
+        0% {
+          filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+        }
+        50% {
+          filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.9));
+        }
+        100% {
+          filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+        }
+      }
+
+      /* 3D tilt */
+      .tilt {
+        transform-style: preserve-3d;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .tilt:hover {
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25),
+          0 0 28px rgba(0, 191, 255, 0.35);
+      }
+      .tilt .tilt-depth {
+        transform: translateZ(30px);
+      }
+
+      /* Focus outline for a11y */
+      :focus-visible {
+        outline: 3px dashed #ffd700;
+        outline-offset: 3px;
+      }
+
+      /* Particle canvas absolute layer */
+      #particleLayer {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+      }
+
+      /* Table glass effect */
+      .glass {
+        background: linear-gradient(
+          135deg,
+          rgba(192, 192, 192, 0.3),
+          rgba(255, 255, 255, 0.08)
+        );
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+
+      /* Ripple for export buttons */
+      .ripple {
+        position: relative;
+        overflow: hidden;
+      }
+      .ripple::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.6) 10%,
+            transparent 11%
+          )
+          center/10px 10px;
+        opacity: 0;
+        transition: opacity 0.35s;
+      }
+      .ripple:active::after {
+        opacity: 0.4;
+        transition: 0s;
+      }
+
+      /* Sticky sidebar on desktop */
+      @media (min-width: 1024px) {
+        #sidebar {
+          position: sticky;
+          top: 24px;
+          height: calc(100vh - 48px);
+        }
+      }
+    </style>
+
+    <!-- JSON-LD Schema: WebApplication with educational focus -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Hệ Thống Quản Lý Sinh Viên Thông Minh",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "description": "Nền tảng quản lý sinh viên: bảng điểm, lịch học, hồ sơ, báo cáo thời gian thực.",
+        "url": "https://example.edu/student-management",
+        "publisher": { "@type": "Organization", "name": "SmartEdu" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND" }
+      }
+    </script>
+  </head>
+
+  <body
+    class="bg-[#0b1520] text-white selection:bg-primary/30 selection:text-white"
+  >
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 bg-black/70 px-3 py-2 rounded"
+      >Bỏ qua nội dung</a
+    >
+
+    <!-- Top Nav -->
+    <header
+      class="fixed z-40 w-full bg-black/30 backdrop-blur-xs border-b border-white/10"
+    >
+      <div
+        class="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            aria-hidden
+            class="h-8 w-8 rounded-xl ring-2 ring-primary/40 bg-gradient-to-br from-primary to-steel shadow-glow"
+          ></div>
+          <span class="font-semibold tracking-wide"
+            >SmartEdu · Hệ Thống Quản Lý Sinh Viên</span
+          >
+        </div>
+
+        <div class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#features" class="hover:text-primary">Tính năng</a>
+          <a href="#dashboard" class="hover:text-primary">Dashboard</a>
+          <a href="#charts" class="hover:text-primary">Thống kê</a>
+          <a href="#contact" class="hover:text-primary">Liên hệ</a>
+          <button
+            id="openLoginTop"
+            class="btn-gradient px-4 py-2 rounded-xl shadow-gold font-semibold hover:scale-[1.02] active:scale-95 transition"
+          >
+            Đăng Nhập
+          </button>
+        </div>
+
+        <button
+          id="hamburger"
+          aria-label="Mở menu"
+          class="md:hidden p-2 rounded-lg hover:bg-white/10 focus-visible:outline-primary"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <nav id="mobileMenu" class="hidden md:hidden px-4 pb-4">
+        <div class="space-y-2 bg-white/5 rounded-xl p-3 border border-white/10">
+          <a class="block px-3 py-2 rounded hover:bg-white/10" href="#features"
+            >Tính năng</a
+          >
+          <a class="block px-3 py-2 rounded hover:bg-white/10" href="#dashboard"
+            >Dashboard</a
+          >
+          <a class="block px-3 py-2 rounded hover:bg-white/10" href="#charts"
+            >Thống kê</a
+          >
+          <a class="block px-3 py-2 rounded hover:bg-white/10" href="#contact"
+            >Liên hệ</a
+          >
+          <button
+            id="openLoginTopMobile"
+            class="w-full btn-gradient px-4 py-2 rounded-xl shadow-gold font-semibold"
+          >
+            Đăng Nhập
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- HERO with parallax and particle layer -->
+    <section class="parallax relative min-h-[88vh] pt-24" aria-label="Hero">
+      <canvas id="particleLayer" aria-hidden="true"></canvas>
+      <div class="absolute inset-0 bg-[#0b1520]/65"></div>
+      <div
+        class="relative mx-auto max-w-7xl px-4 py-24 flex flex-col lg:flex-row items-center gap-10"
+      >
+        <div class="flex-1">
+          <h1 class="text-4xl md:text-6xl font-bold leading-tight text-glow">
+            Quản Lý Sinh Viên <span class="text-primary">Dễ Dàng</span> &
+            <span class="text-gold">An Toàn</span>
+          </h1>
+          <p class="mt-4 text-white/80 max-w-2xl">
+            Giao diện lấp lánh như bảng điều khiển kỹ thuật số với hiệu ứng
+            parallax mượt mà, particles "dữ liệu bay" và dashboard mở rộng.
+            Thiết kế mobile-first, bảo mật, tối ưu SEO.
+          </p>
+          <div class="mt-8 flex flex-col sm:flex-row gap-4">
+            <a
+              href="#dashboard"
+              class="btn-gradient px-6 py-3 rounded-2xl shadow-gold font-semibold hover:scale-[1.02] active:scale-95 transition focus-visible:outline-none"
+              >Khám Phá Dashboard</a
+            >
+            <button
+              id="openLoginHero"
+              class="px-6 py-3 rounded-2xl border border-white/20 hover:bg-white/10 focus-visible:outline-none"
+            >
+              Đăng Nhập Ngay
+            </button>
+          </div>
+          <div class="mt-6 text-xs text-white/60">
+            * Khuyên dùng trên kết nối <strong>HTTPS</strong> để bảo mật đăng
+            nhập.
+          </div>
+        </div>
+        <div class="flex-1 w-full">
+          <img
+            src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1200&auto=format&fit=crop"
+            alt="Hình ảnh trường học ảo"
+            loading="lazy"
+            class="w-full rounded-2xl shadow-glow ring-glow"
+          />
+        </div>
+      </div>
+      <div class="absolute bottom-4 inset-x-0 flex justify-center">
+        <button
+          aria-label="Cuộn xuống"
+          onclick="document.querySelector('#features').scrollIntoView({behavior:'smooth'});"
+          class="animate-bounce p-2 rounded-full bg-white/10 border border-white/20"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M19 9l-7 7-7-7"
+            />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <main id="main" class="mx-auto max-w-7xl px-4">
+      <!-- FEATURES / SIDEBAR LAYOUT -->
+      <section id="features" class="py-16">
+        <div class="grid lg:grid-cols-[280px,1fr] gap-6">
+          <!-- Sidebar -->
+          <aside id="sidebar" class="glass rounded-2xl p-4 h-max">
+            <h2 class="text-lg font-semibold mb-3">Quản lý</h2>
+            <nav class="space-y-1 text-sm" aria-label="Sidebar quản lý">
+              <button
+                class="w-full text-left px-3 py-2 rounded hover:bg-white/10"
+                data-action="add"
+              >
+                Thêm sinh viên
+              </button>
+              <button
+                class="w-full text-left px-3 py-2 rounded hover:bg-white/10"
+                data-action="edit"
+              >
+                Sửa thông tin
+              </button>
+              <button
+                class="w-full text-left px-3 py-2 rounded hover:bg-white/10"
+                data-action="delete"
+              >
+                Xóa sinh viên
+              </button>
+              <button
+                class="w-full text-left px-3 py-2 rounded hover:bg-white/10"
+                data-action="report"
+              >
+                Báo cáo
+              </button>
+            </nav>
+
+            <div class="mt-6">
+              <label class="block text-sm mb-2" for="search"
+                >Tìm kiếm sinh viên</label
+              >
+              <div class="relative">
+                <input
+                  id="search"
+                  type="search"
+                  placeholder="Nhập tên, MSSV..."
+                  class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-2 pr-10 focus:bg-white/15"
+                />
+                <span
+                  class="absolute right-2 top-1/2 -translate-y-1/2 opacity-70"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M21 21l-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"
+                    />
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-2">
+              <button
+                id="exportCsv"
+                class="w-full ripple btn-gradient px-4 py-2 rounded-xl font-semibold"
+              >
+                Xuất CSV
+              </button>
+              <button
+                id="exportJson"
+                class="w-full ripple px-4 py-2 rounded-xl font-semibold border border-white/20 hover:bg-white/10"
+              >
+                Xuất JSON
+              </button>
+            </div>
+          </aside>
+
+          <!-- Content -->
+          <div class="space-y-10">
+            <!-- Grid/Dashboard -->
+            <div id="dashboard" class="space-y-6">
+              <h2 class="text-2xl font-bold">Dashboard chính</h2>
+              <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- Profile Card with 3D tilt -->
+                <article
+                  class="tilt glass rounded-2xl p-5"
+                  tabindex="0"
+                  aria-label="Hồ sơ sinh viên nổi bật"
+                >
+                  <div class="flex items-center gap-4">
+                    <img
+                      class="tilt-depth h-16 w-16 rounded-xl object-cover"
+                      src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=300&auto=format&fit=crop"
+                      alt="Avatar sinh viên"
+                      loading="lazy"
+                    />
+                    <div>
+                      <h3 class="font-semibold">Nguyễn Minh An</h3>
+                      <p class="text-xs text-white/70">
+                        Khoa Công nghệ Thông tin · MSSV: 20123456
+                      </p>
+                    </div>
+                  </div>
+                  <div class="mt-4 grid grid-cols-3 gap-3 text-center text-sm">
+                    <div class="rounded-xl bg-white/5 p-3">
+                      <div class="text-primary font-bold">3.6</div>
+                      <div>GPA</div>
+                    </div>
+                    <div class="rounded-xl bg-white/5 p-3">
+                      <div class="text-primary font-bold">95%</div>
+                      <div>Chuyên cần</div>
+                    </div>
+                    <div class="rounded-xl bg-white/5 p-3">
+                      <div class="text-primary font-bold">24</div>
+                      <div>Tín chỉ</div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Schedule Card -->
+                <article class="glass rounded-2xl p-5">
+                  <h3 class="font-semibold mb-3">Lịch học hôm nay</h3>
+                  <ul class="space-y-2 text-sm">
+                    <li
+                      class="flex items-center justify-between bg-white/5 p-3 rounded-xl hover:bg-white/10 transition"
+                    >
+                      <span>Kỹ thuật phần mềm</span
+                      ><span class="text-white/60">08:00–10:00 · P. A204</span>
+                    </li>
+                    <li
+                      class="flex items-center justify-between bg-white/5 p-3 rounded-xl hover:bg-white/10 transition"
+                    >
+                      <span>Hệ cơ sở dữ liệu</span
+                      ><span class="text-white/60">13:30–15:00 · P. C302</span>
+                    </li>
+                    <li
+                      class="flex items-center justify-between bg-white/5 p-3 rounded-xl hover:bg-white/10 transition"
+                    >
+                      <span>Mạng máy tính</span
+                      ><span class="text-white/60">15:30–17:00 · P. D105</span>
+                    </li>
+                  </ul>
+                </article>
+
+                <!-- Grades Table with silver palette -->
+                <article class="glass rounded-2xl p-5 overflow-hidden">
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-semibold">Bảng điểm nhanh</h3>
+                    <span class="text-xs text-white/60"
+                      >Cập nhật <span id="lastUpdated">—</span></span
+                    >
+                  </div>
+                  <div class="relative">
+                    <div
+                      class="absolute inset-0 opacity-30 pointer-events-none"
+                      id="tableStars"
+                    ></div>
+                    <div
+                      class="overflow-auto max-h-64 rounded-xl ring-1 ring-white/10"
+                    >
+                      <table class="min-w-full text-sm">
+                        <thead class="bg-silver/20">
+                          <tr class="text-left">
+                            <th class="px-4 py-2">Môn</th>
+                            <th class="px-4 py-2">Số tín</th>
+                            <th class="px-4 py-2">Điểm</th>
+                            <th class="px-4 py-2">Xếp loại</th>
+                          </tr>
+                        </thead>
+                        <tbody id="gradeBody" class="divide-y divide-white/10">
+                          <!-- JS inject rows -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Charts -->
+            <div id="charts" class="space-y-6">
+              <h2 class="text-2xl font-bold">Thống kê & Biểu đồ</h2>
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass rounded-2xl p-5">
+                  <h3 class="font-semibold mb-4">Phân bố điểm</h3>
+                  <canvas
+                    id="gradeChart"
+                    height="220"
+                    aria-label="Biểu đồ phân bố điểm"
+                    role="img"
+                  ></canvas>
+                </div>
+                <div class="glass rounded-2xl p-5">
+                  <h3 class="font-semibold mb-4">Chuyên cần theo tuần</h3>
+                  <canvas
+                    id="attendanceChart"
+                    height="220"
+                    aria-label="Biểu đồ chuyên cần"
+                    role="img"
+                  ></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT / CTA -->
+      <section id="contact" class="py-16">
+        <div class="glass rounded-2xl p-6">
+          <div class="flex flex-col md:flex-row items-center gap-6">
+            <div class="flex-1">
+              <h2 class="text-2xl font-bold">
+                Sẵn sàng tăng hiệu suất quản lý?
+              </h2>
+              <p class="text-white/75 mt-2">
+                Tăng engagement nhờ gradient lấp lánh, giao diện trực quan, thao
+                tác chạm thân thiện. Hơn nữa, hệ thống hỗ trợ export dữ liệu và
+                tích hợp API.
+              </p>
+            </div>
+            <div class="flex-1 flex items-center gap-3 justify-end">
+              <button
+                id="openLoginBottom"
+                class="btn-gradient px-6 py-3 rounded-2xl shadow-gold font-semibold animate-[sparkle_2.2s_ease-in-out_infinite]"
+              >
+                Đăng Nhập Ngay
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10">
+      <div
+        class="mx-auto max-w-7xl px-4 py-10 text-sm text-white/70 flex flex-col md:flex-row gap-3 items-center justify-between"
+      >
+        <p>© <span id="year"></span> SmartEdu. All rights reserved.</p>
+        <p>Thiết kế responsive · WCAG A/AA · SEO Schema · Lazy load ảnh</p>
+      </div>
+    </footer>
+
+    <!-- LOGIN MODAL (accessible) -->
+    <div id="loginModal" aria-hidden="true" class="fixed inset-0 z-50 hidden">
+      <div class="absolute inset-0 bg-black/70" aria-hidden="true"></div>
+      <div class="relative min-h-full flex items-center justify-center p-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="loginTitle"
+          class="glass w-full max-w-md rounded-2xl p-6"
+        >
+          <div class="flex items-center justify-between">
+            <h2 id="loginTitle" class="text-xl font-semibold">
+              Đăng nhập an toàn
+            </h2>
+            <button
+              id="closeLogin"
+              aria-label="Đóng"
+              class="p-2 rounded hover:bg-white/10"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+          <form id="loginForm" class="mt-4 space-y-3">
+            <div>
+              <label class="block text-sm mb-1" for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                autocomplete="username"
+                class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-2"
+              />
+            </div>
+            <div>
+              <label class="block text-sm mb-1" for="password">Mật khẩu</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                required
+                autocomplete="current-password"
+                class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-2"
+              />
+            </div>
+            <div
+              class="flex items-center justify-between text-xs text-white/70"
+            >
+              <label class="inline-flex items-center gap-2"
+                ><input type="checkbox" class="accent-primary" /> Ghi nhớ</label
+              >
+              <a class="hover:text-primary" href="#">Quên mật khẩu?</a>
+            </div>
+            <button
+              class="btn-gradient w-full px-4 py-2 rounded-xl font-semibold shadow-gold"
+            >
+              Đăng nhập
+            </button>
+          </form>
+          <p class="mt-3 text-xs text-white/60">
+            * Luôn dùng HTTPS và CSRF token khi triển khai thực tế.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ===== Helpers =====
+      const $ = (sel, ctx = document) => ctx.querySelector(sel);
+      const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+      // Year
+      $("#year").textContent = new Date().getFullYear();
+
+      // Mobile menu toggle
+      $("#hamburger").addEventListener("click", () => {
+        const mm = $("#mobileMenu");
+        mm.classList.toggle("hidden");
+      });
+
+      // Login modal
+      const openLogin = () => {
+        $("#loginModal").classList.remove("hidden");
+        $("#email").focus();
+        $("#loginModal").setAttribute("aria-hidden", "false");
+      };
+      const closeLogin = () => {
+        $("#loginModal").classList.add("hidden");
+        $("#loginModal").setAttribute("aria-hidden", "true");
+      };
+      $("#openLoginTop")?.addEventListener("click", openLogin);
+      $("#openLoginTopMobile")?.addEventListener("click", openLogin);
+      $("#openLoginHero")?.addEventListener("click", openLogin);
+      $("#openLoginBottom")?.addEventListener("click", openLogin);
+      $("#closeLogin").addEventListener("click", closeLogin);
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLogin();
+      });
+
+      // Fake login submit (demo only)
+      $("#loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert(
+          "Xác thực demo thành công! (Triển khai thực tế: dùng HTTPS, JWT/Session, CSRF protection)"
+        );
+        closeLogin();
+      });
+
+      // ===== Particle layer (stars / data stream) =====
+      const particleCanvas = document.getElementById("particleLayer");
+      const pctx = particleCanvas.getContext("2d");
+      let particles = [];
+      function resizeCanvas() {
+        particleCanvas.width = particleCanvas.clientWidth;
+        particleCanvas.height = particleCanvas.clientHeight;
+      }
+      function spawnParticle(x, y) {
+        particles.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 1.2,
+          vy: Math.random() * -1.5 - 0.2,
+          life: 60 + Math.random() * 40,
+          r: 1 + Math.random() * 2,
+        });
+      }
+      function stepParticles() {
+        pctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+        particles = particles.filter((p) => p.life > 0);
+        particles.forEach((p) => {
+          p.life--;
+          p.x += p.vx;
+          p.y += p.vy;
+          pctx.beginPath();
+          pctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          pctx.fillStyle = `rgba(0,191,255,${Math.max(0, p.life / 100)})`;
+          pctx.shadowColor = "rgba(70,130,180,.9)";
+          pctx.shadowBlur = 12;
+          pctx.fill();
+          pctx.shadowBlur = 0;
+        });
+        requestAnimationFrame(stepParticles);
+      }
+      function initParticles() {
+        resizeCanvas();
+        stepParticles();
+      }
+      window.addEventListener("resize", resizeCanvas);
+      // Spawn on mouse move over hero
+      document.querySelector(".parallax").addEventListener("mousemove", (e) => {
+        const rect = particleCanvas.getBoundingClientRect();
+        spawnParticle(e.clientX - rect.left, e.clientY - rect.top);
+      });
+      initParticles();
+
+      // ===== 3D tilt effect for cards =====
+      $$(".tilt").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const b = card.getBoundingClientRect();
+          const cx = e.clientX - b.left;
+          const cy = e.clientY - b.top;
+          const rx = -(cy / b.height - 0.5) * 10;
+          const ry = (cx / b.width - 0.5) * 14;
+          card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        card.addEventListener("mouseleave", () => (card.style.transform = ""));
+        card.addEventListener(
+          "focus",
+          () =>
+            (card.style.boxShadow =
+              "0 24px 60px rgba(0,0,0,.25), 0 0 28px rgba(0,191,255,.35)")
+        );
+        card.addEventListener("blur", () => (card.style.boxShadow = ""));
+      });
+
+      // ===== Populate Grades Table + star field hover =====
+      const sampleGrades = [
+        { subject: "Lập trình Web", credits: 3, score: 8.5 },
+        { subject: "Cấu trúc dữ liệu", credits: 4, score: 8.8 },
+        { subject: "Hệ điều hành", credits: 3, score: 7.9 },
+        { subject: "CSDL", credits: 3, score: 9.1 },
+        { subject: "Mạng máy tính", credits: 3, score: 8.2 },
+      ];
+      function rank(score) {
+        if (score >= 8.5) return "Giỏi";
+        if (score >= 7) return "Khá";
+        if (score >= 5.5) return "Trung bình";
+        return "Yếu";
+      }
+      const gradeBody = $("#gradeBody");
+      sampleGrades.forEach((g) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td class="px-4 py-2">${
+          g.subject
+        }</td><td class="px-4 py-2">${
+          g.credits
+        }</td><td class="px-4 py-2">${g.score.toFixed(
+          1
+        )}</td><td class="px-4 py-2">${rank(g.score)}</td>`;
+        gradeBody.appendChild(tr);
+      });
+      $("#lastUpdated").textContent = new Date().toLocaleString("vi-VN");
+
+      const starLayer = $("#tableStars");
+      starLayer.addEventListener("mousemove", (e) => {
+        const dot = document.createElement("span");
+        const r = 2 + Math.random() * 3;
+        const x = e.offsetX;
+        const y = e.offsetY;
+        dot.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${
+          r * 2
+        }px;height:${
+          r * 2
+        }px;border-radius:50%;background:radial-gradient(circle, rgba(255,215,0,.9), transparent);filter:blur(0.5px);opacity:.9;transform:translate(-50%,-50%)`;
+        starLayer.appendChild(dot);
+        setTimeout(() => dot.remove(), 600);
+      });
+
+      // ===== Charts with glow =====
+      function makeGlow(ctx) {
+        const plugin = {
+          id: "glow",
+          afterDatasetsDraw(chart, args, opts) {
+            const { ctx } = chart;
+            ctx.save();
+            chart.data.datasets.forEach((dataset, i) => {
+              const meta = chart.getDatasetMeta(i);
+              meta.data.forEach((pt) => {
+                const { x, y } = pt.tooltipPosition();
+                ctx.beginPath();
+                ctx.arc(x, y, 5, 0, Math.PI * 2);
+                ctx.fillStyle = "rgba(0,191,255,.6)";
+                ctx.shadowColor = "rgba(70,130,180,.9)";
+                ctx.shadowBlur = 12;
+                ctx.fill();
+              });
+            });
+            ctx.restore();
+          },
+        };
+        return plugin;
+      }
+
+      window.addEventListener("load", () => {
+        const gctx = document.getElementById("gradeChart");
+        const actx = document.getElementById("attendanceChart");
+
+        const gradeChart = new Chart(gctx, {
+          type: "line",
+          data: {
+            labels: ["Toán", "Lý", "Hóa", "Văn", "Tin"],
+            datasets: [
+              {
+                label: "Điểm trung bình",
+                data: [8.2, 7.8, 8.6, 7.4, 9.0],
+                tension: 0.35,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: "#e5f2ff" } } },
+            scales: {
+              x: { ticks: { color: "#bcdcff" } },
+              y: { ticks: { color: "#bcdcff" } },
+            },
+          },
+          plugins: [makeGlow()],
+        });
+
+        const attendanceChart = new Chart(actx, {
+          type: "bar",
+          data: {
+            labels: ["T2", "T3", "T4", "T5", "T6"],
+            datasets: [{ label: "Chuyên cần (%)", data: [92, 95, 90, 96, 93] }],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: "#e5f2ff" } } },
+            scales: {
+              x: { ticks: { color: "#bcdcff" } },
+              y: { ticks: { color: "#bcdcff" } },
+            },
+          },
+          plugins: [makeGlow()],
+        });
+      });
+
+      // ===== Search filter for grades (conversion-focused) =====
+      $("#search").addEventListener("input", (e) => {
+        const q = e.target.value.toLowerCase();
+        Array.from(gradeBody.children).forEach((tr) => {
+          const match = tr.textContent.toLowerCase().includes(q);
+          tr.style.display = match ? "" : "none";
+        });
+      });
+
+      // ===== Export buttons =====
+      function downloadFile(name, content, type = "text/plain") {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([content], { type }));
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+      $("#exportCsv").addEventListener("click", () => {
+        const rows = [
+          ["Môn", "Tín", "Điểm", "Xếp loại"],
+          ...sampleGrades.map((g) => [
+            g.subject,
+            g.credits,
+            g.score,
+            rank(g.score),
+          ]),
+        ];
+        const csv = rows
+          .map((r) =>
+            r.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(",")
+          )
+          .join("\n");
+        downloadFile("bang_diem.csv", csv, "text/csv");
+      });
+      $("#exportJson").addEventListener("click", () =>
+        downloadFile(
+          "bang_diem.json",
+          JSON.stringify(sampleGrades, null, 2),
+          "application/json"
+        )
+      );
+
+      // ===== CRUD demo with Fetch API (mock) =====
+      // In real app: replace with your Node.js/Express API endpoints under HTTPS and with auth.
+      const API = {
+        async createStudent(payload) {
+          // Example: return fetch('/api/students', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+          console.log("CREATE", payload);
+          return { ok: true };
+        },
+        async updateStudent(id, payload) {
+          console.log("UPDATE", id, payload);
+          return { ok: true };
+        },
+        async deleteStudent(id) {
+          console.log("DELETE", id);
+          return { ok: true };
+        },
+      };
+
+      // Sidebar buttons trigger demo actions
+      $$("aside [data-action]").forEach((btn) =>
+        btn.addEventListener("click", async () => {
+          const act = btn.dataset.action;
+          if (act === "add") {
+            const name = prompt("Tên sinh viên mới?");
+            if (!name) return;
+            await API.createStudent({ name });
+            alert("Đã thêm (demo)");
+          } else if (act === "edit") {
+            const id = prompt("Nhập MSSV cần sửa:");
+            if (!id) return;
+            await API.updateStudent(id, { major: "CNTT" });
+            alert("Đã sửa (demo)");
+          } else if (act === "delete") {
+            const id = prompt("Nhập MSSV cần xóa:");
+            if (!id) return;
+            await API.deleteStudent(id);
+            alert("Đã xóa (demo)");
+          } else if (act === "report") {
+            alert(
+              "Sinh báo cáo (demo) — thực tế: server tạo PDF/Excel & trả về link tải."
+            );
+          }
+        })
+      );
+
+      // ===== Parallax micro-motion on scroll for hero media =====
+      const heroImg = document.querySelector(".parallax img");
+      window.addEventListener(
+        "scroll",
+        () => {
+          const y = window.scrollY * 0.15;
+          if (heroImg) heroImg.style.transform = `translateY(${y}px)`;
+        },
+        { passive: true }
+      );
+    </script>
+  </body>
+</html>
